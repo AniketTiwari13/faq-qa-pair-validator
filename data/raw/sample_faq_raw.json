@@ -1,0 +1,72 @@
+[
+  {
+    "id": "faq-001",
+    "question": "How do I reset my password?",
+    "answer": "Go to account settings and select Reset Password.",
+    "category": "Account Security",
+    "ground_truth": "Relevant"
+  },
+  {
+    "id": "faq-002",
+    "question": "Where can I download my invoice?",
+    "answer": "Navigate to the Billing tab in your dashboard and click on Download PDF Invoice.",
+    "category": "Billing",
+    "ground_truth": "Relevant"
+  },
+  {
+    "id": "faq-003",
+    "question": "How do I update my payment method?",
+    "answer": "Our servers are located in North America and Western Europe.",
+    "category": "Billing",
+    "ground_truth": "Irrelevant"
+  },
+  {
+    "id": "faq-004",
+    "question": "What is your refund policy?",
+    "answer": "We offer a 30-day money-back guarantee with no questions asked for all standard plans.",
+    "category": "Policy",
+    "ground_truth": "Relevant"
+  },
+  {
+    "id": "faq-005",
+    "question": "Can I cancel my subscription at any time?",
+    "answer": "Yes, you can cancel your subscription at any time from your Account Settings page without penalty.",
+    "category": "Subscriptions",
+    "ground_truth": "Relevant"
+  },
+  {
+    "id": "faq-006",
+    "question": "How do I contact customer support?",
+    "answer": "We accept Visa, MasterCard, American Express, and PayPal.",
+    "category": "Support",
+    "ground_truth": "Irrelevant"
+  },
+  {
+    "id": "faq-007",
+    "question": "Does the system support two-factor authentication (2FA)?",
+    "answer": "Yes, you can enable 2FA using Google Authenticator or SMS in your Security profile.",
+    "category": "Security",
+    "ground_truth": "Relevant"
+  },
+  {
+    "id": "faq-008",
+    "question": "How do I integrate the API with Python?",
+    "answer": "Install our official SDK using `pip install our-sdk` and initialize with your API key.",
+    "category": "Developer",
+    "ground_truth": "Relevant"
+  },
+  {
+    "id": "faq-009",
+    "question": "What happens if I exceed my monthly API quota?",
+    "answer": "You can change your password anytime by clicking Forgot Password on the login page.",
+    "category": "Developer",
+    "ground_truth": "Irrelevant"
+  },
+  {
+    "id": "faq-010",
+    "question": "Is my data encrypted in transit and at rest?",
+    "answer": "All data is encrypted in transit via TLS 1.3 and at rest using AES-256 encryption.",
+    "category": "Security",
+    "ground_truth": "Relevant"
+  }
+]

@@ -1,0 +1,25 @@
+# Core Scientific & Data Processing
+numpy>=1.23.0
+scipy>=1.9.0
+pandas>=1.5.0
+scikit-learn>=1.2.0
+
+# NLP & Deep Learning (100% Free & Open-Source)
+sentence-transformers>=2.2.2
+transformers>=4.30.0
+torch>=2.0.0
+nltk>=3.8.0
+
+# Data Validation & Configuration
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+pyyaml>=6.0
+
+# API & Web Interface
+fastapi>=0.100.0
+uvicorn[standard]>=0.22.0
+streamlit>=1.25.0
+
+# CLI & UX
+rich>=13.0.0
+typer>=0.9.0

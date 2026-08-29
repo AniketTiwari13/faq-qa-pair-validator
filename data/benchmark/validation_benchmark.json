@@ -1,0 +1,107 @@
+[
+  {
+    "id": "bench-001",
+    "question": "How do I reset my password?",
+    "answer": "Go to account settings and select Reset Password.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Direct exact match"
+  },
+  {
+    "id": "bench-002",
+    "question": "How do I recover access to my locked account?",
+    "answer": "Click on 'Forgot Password' on the sign-in screen to receive an email recovery link.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Paraphrase / Synonymy"
+  },
+  {
+    "id": "bench-003",
+    "question": "What is the capital city of France?",
+    "answer": "France is a member state of the European Union with a robust economy.",
+    "ground_truth": "Irrelevant",
+    "challenge_type": "Topic overlap without answering question"
+  },
+  {
+    "id": "bench-004",
+    "question": "Why is my payment transaction failing?",
+    "answer": "Transactions may fail due to insufficient funds, expired credit cards, or bank security blocks.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Causal / Explanatory QA"
+  },
+  {
+    "id": "bench-005",
+    "question": "How do I upgrade my subscription plan?",
+    "answer": "You can cancel your subscription at any time under billing preferences.",
+    "ground_truth": "Irrelevant",
+    "challenge_type": "Opposite / Incompatible intent"
+  },
+  {
+    "id": "bench-006",
+    "question": "Do you offer discounts for non-profit organizations and students?",
+    "answer": "Yes, verified non-profits and students receive a 50% discount on all annual plans upon submitting documentation.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Conditional / Entailment"
+  },
+  {
+    "id": "bench-007",
+    "question": "Where is my order confirmation email?",
+    "answer": "Order confirmation emails are dispatched automatically within 5 minutes; check your spam/junk folder.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Instructional troubleshooting"
+  },
+  {
+    "id": "bench-008",
+    "question": "How can I export my report to Excel format?",
+    "answer": "Click the Export dropdown button on the top right of the dashboard and choose 'Export to XLSX'.",
+    "ground_truth": "Relevant",
+    "challenge_type": "UI navigation steps"
+  },
+  {
+    "id": "bench-009",
+    "question": "What are your customer support working hours?",
+    "answer": "Our office is located at 123 Innovation Boulevard, Suite 400.",
+    "ground_truth": "Irrelevant",
+    "challenge_type": "Entity/Attribute confusion (Location vs Time)"
+  },
+  {
+    "id": "bench-010",
+    "question": "Is there a limit on file upload size?",
+    "answer": "The maximum file size per individual upload is 100 MB across all formats.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Quantitative specification"
+  },
+  {
+    "id": "bench-011",
+    "question": "Can I change my username after registration?",
+    "answer": "No, usernames cannot be modified once chosen during account creation.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Negative confirmation (No)"
+  },
+  {
+    "id": "bench-012",
+    "question": "How do I delete my account permanently?",
+    "answer": "To permanently delete your profile, go to Privacy Settings, scroll to the bottom, and click 'Delete Account'.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Destructive action"
+  },
+  {
+    "id": "bench-013",
+    "question": "Which programming languages are officially supported by your SDK?",
+    "answer": "We provide official client libraries for Python, TypeScript/JavaScript, Go, and Java.",
+    "ground_truth": "Relevant",
+    "challenge_type": "List / Enumeration"
+  },
+  {
+    "id": "bench-014",
+    "question": "How do I setup SSL on my custom domain?",
+    "answer": "The Python client requires Python 3.8 or higher.",
+    "ground_truth": "Irrelevant",
+    "challenge_type": "Completely unrelated domain mismatch"
+  },
+  {
+    "id": "bench-015",
+    "question": "Does the system maintain audit logs for administrator actions?",
+    "answer": "All administrative modifications and access events are recorded in immutable audit logs retained for 365 days.",
+    "ground_truth": "Relevant",
+    "challenge_type": "Compliance / Security capability"
+  }
+]
