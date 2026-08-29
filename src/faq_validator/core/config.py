@@ -4,20 +4,24 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 import yaml
-from pydantic import BaseModel, Field
-from pydantic_settings import BaseSettings
+from pydantic import BaseModel, ConfigDict, Field
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 from faq_validator.core.exceptions import ConfigurationError
 
 
-class SystemConfig(BaseModel):
+class BaseConfigModel(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+
+
+class SystemConfig(BaseConfigModel):
     environment: str = "development"
     log_level: str = "INFO"
     device: str = "auto"
     cache_dir: str = "./models/cache"
 
 
-class PreprocessingConfig(BaseModel):
+class PreprocessingConfig(BaseConfigModel):
     lowercase: bool = True
     remove_punctuation: bool = False
     remove_html_tags: bool = True
@@ -27,7 +31,7 @@ class PreprocessingConfig(BaseModel):
     min_answer_length_tokens: int = 2
 
 
-class TFIDFConfig(BaseModel):
+class TFIDFConfig(BaseConfigModel):
     enabled: bool = True
     ngram_range: List[int] = Field(default_factory=lambda: [1, 2])
     max_features: int = 10000
@@ -35,7 +39,7 @@ class TFIDFConfig(BaseModel):
     similarity_threshold: float = 0.30
 
 
-class BiEncoderConfig(BaseModel):
+class BiEncoderConfig(BaseConfigModel):
     enabled: bool = True
     model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
     batch_size: int = 32
@@ -44,7 +48,7 @@ class BiEncoderConfig(BaseModel):
     similarity_threshold: float = 0.65
 
 
-class CrossEncoderConfig(BaseModel):
+class CrossEncoderConfig(BaseConfigModel):
     enabled: bool = True
     model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     batch_size: int = 32
@@ -52,7 +56,7 @@ class CrossEncoderConfig(BaseModel):
     relevance_threshold: float = 0.50
 
 
-class NLIConfig(BaseModel):
+class NLIConfig(BaseConfigModel):
     enabled: bool = True
     model_name: str = "MoritzLaurer/DeBERTa-v3-base-mnli-fever-anli"
     hypothesis_template: str = "This text provides a direct and valid answer to the question."
@@ -60,28 +64,28 @@ class NLIConfig(BaseModel):
     entailment_threshold: float = 0.60
 
 
-class ModelsConfig(BaseModel):
+class ModelsConfig(BaseConfigModel):
     tfidf: TFIDFConfig = Field(default_factory=TFIDFConfig)
     bi_encoder: BiEncoderConfig = Field(default_factory=BiEncoderConfig)
     cross_encoder: CrossEncoderConfig = Field(default_factory=CrossEncoderConfig)
     nli: NLIConfig = Field(default_factory=NLIConfig)
 
 
-class EnsembleWeights(BaseModel):
+class EnsembleWeights(BaseConfigModel):
     tfidf: float = 0.15
     bi_encoder: float = 0.35
     cross_encoder: float = 0.35
     nli: float = 0.15
 
 
-class EnsembleConfig(BaseModel):
+class EnsembleConfig(BaseConfigModel):
     strategy: str = "weighted_vote"
     weights: EnsembleWeights = Field(default_factory=EnsembleWeights)
     decision_threshold: float = 0.55
     uncertainty_margin: float = 0.10
 
 
-class APIConfig(BaseModel):
+class APIConfig(BaseConfigModel):
     host: str = "0.0.0.0"
     port: int = 8000
     title: str = "FAQ QA Pair Validation API"
@@ -91,21 +95,39 @@ class APIConfig(BaseModel):
     rate_limit: str = "100/minute"
 
 
+class UIConfig(BaseConfigModel):
+    theme: str = "dark"
+    max_batch_upload_size_mb: int = 10
+
+
 class AppConfig(BaseSettings):
+    model_config = SettingsConfigDict(extra="ignore", case_sensitive=False)
+
     system: SystemConfig = Field(default_factory=SystemConfig)
     preprocessing: PreprocessingConfig = Field(default_factory=PreprocessingConfig)
     models: ModelsConfig = Field(default_factory=ModelsConfig)
     ensemble: EnsembleConfig = Field(default_factory=EnsembleConfig)
     api: APIConfig = Field(default_factory=APIConfig)
+    ui: UIConfig = Field(default_factory=UIConfig)
 
     @classmethod
     def load_from_yaml(cls, path: Optional[str] = None) -> "AppConfig":
         """Loads configuration from YAML file with environment variable overrides."""
-        default_path = Path("config/default_config.yaml")
-        config_path = Path(path) if path else default_path
+        candidates = [
+            Path(path) if path else None,
+            Path("config/default_config.yaml"),
+            Path(__file__).resolve().parent.parent.parent.parent / "config" / "default_config.yaml",
+            Path(__file__).resolve().parent.parent.parent / "config" / "default_config.yaml",
+        ]
+
+        config_path = None
+        for candidate in candidates:
+            if candidate and candidate.exists() and candidate.is_file():
+                config_path = candidate
+                break
 
         data: Dict[str, Any] = {}
-        if config_path.exists():
+        if config_path:
             try:
                 with open(config_path, "r", encoding="utf-8") as f:
                     data = yaml.safe_load(f) or {}
