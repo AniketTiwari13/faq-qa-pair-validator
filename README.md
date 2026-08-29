@@ -1,13 +1,15 @@
 # 🔍 FAQ Question-Answer Pair Validation System
 
-[![CI Pipeline](https://github.com/example/faq-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/example/faq-validator)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://faq-pair-validator-aniket.streamlit.app/)
+[![CI Pipeline](https://github.com/AniketTiwari13/faq-qa-pair-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/AniketTiwari13/faq-qa-pair-validator)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
 [![Framework: FastAPI](https://img.shields.io/badge/API-FastAPI-009688.svg)](https://fastapi.tiangolo.com)
-[![UI: Streamlit](https://img.shields.io/badge/UI-Streamlit-FF4B4B.svg)](https://streamlit.io)
 
 > A production-grade, 100% free and open-source Natural Language Processing (NLP) system designed to determine whether candidate FAQ answers genuinely address and answer their corresponding questions.
+
+🔗 **Live Web Application**: [https://faq-pair-validator-aniket.streamlit.app/](https://faq-pair-validator-aniket.streamlit.app/)
 
 ---
 
@@ -168,10 +170,13 @@ faq-validator benchmark
 
 ### B. Interactive Web Dashboard (Streamlit)
 
-Launch the interactive dashboard with live QA testing, batch knowledge-base auditing, and model analytics:
+Access the live cloud-hosted application directly:
+👉 **[https://faq-pair-validator-aniket.streamlit.app/](https://faq-pair-validator-aniket.streamlit.app/)**
+
+Or launch the dashboard locally:
 
 ```bash
-streamlit run src/faq_validator/ui/app.py
+streamlit run streamlit_app.py
 ```
 Or use the Makefile shortcut:
 ```bash
