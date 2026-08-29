@@ -1,8 +1,17 @@
 """Streamlit Interactive Web Application for FAQ QA Validation and Auditing."""
 
 import json
+import os
+from pathlib import Path
+import sys
 import pandas as pd
 import streamlit as st
+
+# Ensure 'src' directory is on Python path for Streamlit Cloud
+current_dir = Path(__file__).resolve().parent
+src_dir = current_dir.parent.parent
+if str(src_dir) not in sys.path:
+    sys.path.insert(0, str(src_dir))
 
 from faq_validator.core.schemas import QAPair, ValidationStatus
 from faq_validator.evaluation.benchmark_runner import BenchmarkRunner
